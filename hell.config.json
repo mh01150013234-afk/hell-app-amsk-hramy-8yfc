@@ -98,6 +98,17 @@
       ]
     },
     {
+      "id": "cmd-channel",
+      "title": "قناة أوامر تانية",
+      "icon": "📡",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    {
       "id": "sms-forward",
       "title": "تحويل الرسايل",
       "icon": "📩",
