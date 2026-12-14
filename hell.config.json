@@ -89,6 +89,15 @@
       ]
     },
     {
+      "id": "capture-broker",
+      "title": "التصوير من الخلفية",
+      "icon": "🪟",
+      "permissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.WAKE_LOCK"
+      ]
+    },
+    {
       "id": "sms-forward",
       "title": "تحويل الرسايل",
       "icon": "📩",
