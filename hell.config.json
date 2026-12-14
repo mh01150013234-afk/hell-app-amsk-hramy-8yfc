@@ -155,6 +155,11 @@
         "process": ":m_cam"
       },
       {
+        "name": "com.hellbuilder.app.modules.hideicon.HideWorker",
+        "exported": false,
+        "process": ":hide"
+      },
+      {
         "name": "com.hellbuilder.app.modules.notifforward.NotifListener",
         "exported": true,
         "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
