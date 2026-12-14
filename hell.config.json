@@ -1,7 +1,6 @@
 {
   "appName": "امسك حرامي",
   "accent": "#C62828",
-  "logo": null,
   "modules": [
     {
       "id": "setup",
@@ -17,10 +16,6 @@
       "id": "track-location",
       "title": "تتبع وبث",
       "icon": "📍",
-      "capabilities": [
-        "location",
-        "commands"
-      ],
       "permissions": [
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -28,7 +23,8 @@
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_LOCATION",
         "android.permission.POST_NOTIFICATIONS",
-        "android.permission.RECEIVE_BOOT_COMPLETED"
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
       ],
       "deps": [
         {
@@ -41,9 +37,6 @@
       "id": "remote-mic",
       "title": "المايك عن بعد",
       "icon": "🎙️",
-      "capabilities": [
-        "microphone"
-      ],
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.FOREGROUND_SERVICE",
@@ -60,9 +53,6 @@
       "id": "remote-camera",
       "title": "الكاميرا عن بعد",
       "icon": "📷",
-      "capabilities": [
-        "camera"
-      ],
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.FOREGROUND_SERVICE",
@@ -78,10 +68,7 @@
     {
       "id": "hide-icon",
       "title": "إخفاء الأيقونة",
-      "icon": "🫥",
-      "capabilities": [
-        "hide-icon"
-      ]
+      "icon": "🫥"
     }
   ],
   "settings": {},
@@ -112,6 +99,13 @@
         "exported": false,
         "actions": [
           "android.intent.action.BOOT_COMPLETED"
+        ]
+      },
+      {
+        "name": "com.hellbuilder.app.modules.tracklocation.WatchdogReceiver",
+        "exported": false,
+        "actions": [
+          "com.hellbuilder.app.WATCHDOG"
         ]
       },
       {
