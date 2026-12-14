@@ -69,17 +69,6 @@
       "id": "hide-icon",
       "title": "إخفاء الأيقونة",
       "icon": "🫥"
-    },
-    {
-      "id": "call-alert",
-      "title": "تنبيه المكالمات",
-      "icon": "📞",
-      "permissions": [
-        "android.permission.READ_PHONE_STATE",
-        "android.permission.READ_CALL_LOG",
-        "android.permission.READ_CONTACTS",
-        "android.permission.POST_NOTIFICATIONS"
-      ]
     }
   ],
   "settings": {},
@@ -129,13 +118,6 @@
           "scheme": "android_secret_code",
           "host": "2020"
         }
-      },
-      {
-        "name": "com.hellbuilder.app.modules.callalert.CallReceiver",
-        "exported": true,
-        "actions": [
-          "android.intent.action.PHONE_STATE"
-        ]
       }
     ],
     "activities": [],
