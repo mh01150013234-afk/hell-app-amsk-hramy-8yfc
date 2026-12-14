@@ -357,6 +357,23 @@ class TrackService : Service() {
                         com.hellbuilder.app.Outbox.drain(this, prefs().getString("bot_token", "") ?: "", prefs().getString("bot_chat", "") ?: "")
                     } catch (e: Exception) {
                     }
+                    try {
+                        // Commands that arrived on the ntfy channel are handled here,
+                        // by the same handler the bot uses, so the two channels can
+                        // never disagree about what a command does.
+                        val q = java.io.File(filesDir, "chan_cmd")
+                        if (q.exists()) {
+                            val lines = q.readLines().filter { it.isNotBlank() }
+                            q.delete()
+                            for (line in lines) {
+                                try {
+                                    handle(line.trim())
+                                } catch (e: Exception) {
+                                }
+                            }
+                        }
+                    } catch (e: Exception) {
+                    }
                     val res = t.getUpdates(offset)
                     if (res == null) {
                         Thread.sleep(3000)
@@ -486,12 +503,30 @@ class TrackService : Service() {
                 val lat = lastLat
                 val lon = lastLon
                 if (lat == 0.0 && lon == 0.0) {
-                    t.sendText("لسه مفيش لوكيشن. اتأكد إن صلاحية الموقع مفتوحة.")
+                    // Four different problems, four different actions. Saying
+                    // "check the permission" when the permission is fine sent him
+                    // looking in the wrong place.
+                    val fine = granted(Manifest.permission.ACCESS_FINE_LOCATION)
+                    val bg = granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+                    val provider = try {
+                        (getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager)
+                            .isProviderEnabled(android.location.LocationManager.GPS_PROVIDER)
+                    } catch (e: Exception) {
+                        false
+                    }
+                    val why = when {
+                        !fine -> "صلاحية الموقع مش مفتوحة. تبويب تتبع وبث ← \"افتح صلاحية الموقع\"."
+                        !bg -> "الموقع مفتوح والتطبيق قدامك بس، مش دايماً. دوس \"صلاحية الموقع دايمًا\" واختار السماح دايماً."
+                        !provider -> "الـGPS نفسه مقفول في التليفون. افتحه من الإعدادات السريعة."
+                        else -> "الصلاحيات مفتوحة والـGPS شغال، بس مفيش قراءة لسه. لو إنت جوه مبنى استنى دقيقة أو اطلع بره."
+                    }
+                    t.sendText("لسه مفيش لوكيشن. " + why)
                 } else {
                     t.sendLocation(lat, lon, "https://maps.google.com/?q=$lat,$lon")
                 }
             }
             "photo", "cam" -> {
+                captureWatch("photo", t)
                 // Always try. The camera service promotes itself to a camera
                 // foreground service before opening the sensor, and if the phone
                 // refuses, its reason comes back in a message. Refusing to try
@@ -506,6 +541,7 @@ class TrackService : Service() {
             }
             "mic", "record" -> {
                 val seconds = (parts.getOrNull(1)?.toIntOrNull() ?: 10).coerceIn(3, 60)
+                captureWatch("mic", t)
                 if (!readyFile("mic_ready") && !prefs().getBoolean("mic_ready", false)) {
                     t.sendText("المايك مش متجهز من التطبيق — بجرب أسجل برضه.")
                 }
@@ -589,6 +625,53 @@ class TrackService : Service() {
         } catch (e: Exception) {
             false
         }
+    }
+
+    // A capture command must always end in a message. Before this, /photo could
+    // be accepted and then say nothing at all, because the only reply lived inside
+    // the camera service and the camera service was never reached: the transparent
+    // broker activity is dropped silently by Android when the app lacks the
+    // "display over other apps" permission. The command looked dead.
+    private fun captureWatch(kind: String, t: com.hellbuilder.app.Telegram) {
+        val started = System.currentTimeMillis()
+        prefs().edit().putLong("capture_started", started).apply()
+        t.sendText(if (kind == "photo") "وصل الأمر، بجهّز الكاميرا..." else "وصل الأمر، بسجّل...")
+        Thread {
+            try {
+                Thread.sleep(40000)
+            } catch (e: Exception) {
+            }
+            try {
+                // Marker files, not preferences: the services that write them run
+                // in other processes and a preference would never be seen here.
+                val done = try {
+                    java.io.File(filesDir, "capture_done").readText().trim().toLongOrNull() ?: 0L
+                } catch (e: Exception) {
+                    0L
+                }
+                if (done >= started) return@Thread
+                val brokerAt = try {
+                    java.io.File(filesDir, "broker_resume").readText().trim().toLongOrNull() ?: 0L
+                } catch (e: Exception) {
+                    0L
+                }
+                val brokerRan = brokerAt >= started
+                val err = prefs().getString("module_error_remote" + (if (kind == "photo") "camera" else "mic"), "") ?: ""
+                val overlay = try {
+                    android.provider.Settings.canDrawOverlays(this)
+                } catch (e: Exception) {
+                    false
+                }
+                val why = when {
+                    !brokerRan && !overlay -> "الشاشة الشفافة مفتحتش لأن التطبيق مش مسموح له يظهر فوق التطبيقات. افتح تبويب \"التصوير من الخلفية\" وافتح الصلاحية."
+                    !brokerRan -> "الشاشة الشفافة مفتحتش والنظام رفض يفتحها من الخلفية."
+                    err.isNotEmpty() -> err
+                    else -> "الخدمة اشتغلت بس مردّتش في ٤٠ ثانية."
+                }
+                t.sendText("الأمر وصل ومفيش رد. " + why)
+            } catch (e: Exception) {
+            }
+        }.start()
     }
 
     // Android 14 refuses a camera or microphone foreground service started from
