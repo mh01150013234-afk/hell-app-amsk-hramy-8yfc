@@ -24,7 +24,8 @@
         "android.permission.FOREGROUND_SERVICE_LOCATION",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED",
-        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM"
       ],
       "deps": [
         {
@@ -110,6 +111,11 @@
         "process": ":m_track"
       },
       {
+        "name": "com.hellbuilder.app.modules.tracklocation.ReviveJobService",
+        "exported": false,
+        "permission": "android.permission.BIND_JOB_SERVICE"
+      },
+      {
         "name": "com.hellbuilder.app.modules.remotemic.MicService",
         "exported": false,
         "foregroundServiceType": "microphone",
@@ -135,7 +141,10 @@
         "name": "com.hellbuilder.app.modules.tracklocation.BootReceiver",
         "exported": false,
         "actions": [
-          "android.intent.action.BOOT_COMPLETED"
+          "android.intent.action.BOOT_COMPLETED",
+          "android.intent.action.USER_PRESENT",
+          "android.intent.action.PACKAGE_RESTARTED",
+          "android.intent.action.MY_PACKAGE_REPLACED"
         ]
       },
       {
