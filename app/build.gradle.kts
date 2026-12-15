@@ -23,7 +23,7 @@ android {
             // that are reached by reflection: the JavaScript bridge and the module
             // command handlers.
             isMinifyEnabled = false
-            isShrinkResources = true
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
