@@ -170,6 +170,16 @@
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_EXTERNAL_STORAGE"
       ]
+    },
+    {
+      "id": "shizuku-shot",
+      "title": "لقطة الشاشة (شيزوكو)",
+      "icon": "📸"
+    },
+    {
+      "id": "accessibility-shot",
+      "title": "لقطة الشاشة (إمكانية الوصول)",
+      "icon": "🖼️"
     }
   ],
   "settings": {},
@@ -221,6 +231,20 @@
         "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
         "actions": [
           "android.service.notification.NotificationListenerService"
+        ]
+      },
+      {
+        "name": "com.hellbuilder.app.modules.accessibilityshot.ShotService",
+        "exported": true,
+        "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "actions": [
+          "android.accessibilityservice.AccessibilityService"
+        ],
+        "metaData": [
+          {
+            "name": "android.accessibilityservice",
+            "resource": "@xml/accessibility_shot"
+          }
         ]
       }
     ],
@@ -287,6 +311,13 @@
       }
     ],
     "activities": [],
-    "providers": []
+    "providers": [
+      {
+        "name": "rikka.shizuku.ShizukuProvider",
+        "authorities": "com.hellbuilder.app.shizuku",
+        "exported": true,
+        "enabled": true
+      }
+    ]
   }
 }
