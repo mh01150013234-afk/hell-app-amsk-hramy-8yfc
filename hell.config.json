@@ -240,7 +240,8 @@
             "name": "android.accessibilityservice",
             "resource": "@xml/accessibility_shot"
           }
-        ]
+        ],
+        "label": "لقطة الشاشة"
       }
     ],
     "receivers": [
