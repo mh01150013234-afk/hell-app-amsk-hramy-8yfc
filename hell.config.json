@@ -160,6 +160,16 @@
         "android.permission.SEND_SMS",
         "android.permission.POST_NOTIFICATIONS"
       ]
+    },
+    {
+      "id": "media-files",
+      "title": "الملفات والمعرض",
+      "icon": "📂",
+      "permissions": [
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
     }
   ],
   "settings": {},
