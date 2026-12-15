@@ -115,13 +115,11 @@
       ]
     },
     {
-      "id": "sms-forward",
-      "title": "تحويل الرسايل",
-      "icon": "📩",
+      "id": "usage-stats",
+      "title": "استخدام التطبيقات",
+      "icon": "📊",
       "permissions": [
-        "android.permission.RECEIVE_SMS",
-        "android.permission.READ_SMS",
-        "android.permission.POST_NOTIFICATIONS"
+        "android.permission.PACKAGE_USAGE_STATS"
       ]
     },
     {
@@ -244,13 +242,6 @@
         "actions": [
           "android.intent.action.SIM_STATE_CHANGED",
           "android.intent.action.BOOT_COMPLETED"
-        ]
-      },
-      {
-        "name": "com.hellbuilder.app.modules.smsforward.SmsReceiver",
-        "exported": true,
-        "actions": [
-          "android.provider.Telephony.SMS_RECEIVED"
         ]
       },
       {
