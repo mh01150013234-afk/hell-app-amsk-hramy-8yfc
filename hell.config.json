@@ -175,6 +175,9 @@
       "id": "accessibility-shot",
       "title": "لقطة الشاشة (إمكانية الوصول)",
       "icon": "🖼️"
+      "permission": [
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+      ]
     },
     {
       "id": "device-admin",
