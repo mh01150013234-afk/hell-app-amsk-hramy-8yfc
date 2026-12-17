@@ -1,4 +1,4 @@
-# Builds a debug APK for a native Android (Kotlin) project with Gradle.
+# Builds a debug APK without the Gradle Wrapper (no gradlew needed).
 # Manual only: nothing runs until you click "Run workflow" in the Actions tab.
 # No secrets, no signing keys, no publishing.
 
@@ -19,24 +19,25 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
 
-      # Android Gradle Plugin 8.x and 9.x both need JDK 17.
-      # If the build complains about the JDK or the Gradle version,
-      # change only this line (for example to '21').
+      # Android Gradle Plugin 8.5.x needs JDK 17.
       - name: Set up JDK 17
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Make the Gradle wrapper executable
-        run: chmod +x ./gradlew
+      # Downloads Gradle 8.7 (the version AGP 8.5.x requires) and puts it on PATH.
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.7'
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload the debug APK
         uses: actions/upload-artifact@v7
         with:
           name: app-debug-apk
           path: '**/build/outputs/apk/debug/*.apk'
-          if-no-files-found: warn
+          if-no-files-found: error
